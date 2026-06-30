@@ -1,0 +1,11 @@
+.menu {
+     display: flex;
+     list-style: none;
+     gap: 10px;
+     justify-content: center;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+}

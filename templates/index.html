@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>YOLO Распознавание объектов через камеру</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">YOLO Camera</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+               {% include 'includes/navbar.html' %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <div class="card shadow-sm p-3 mb-3 bg-white">
+                    <div class="video-container mb-3">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="canvas"></canvas>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button class="btn btn-primary flex-grow-1" onclick="startCamera()">Включить камеру</button>
+                        <button class="btn btn-danger flex-grow-1" onclick="stopCamera()">Остановить</button>
+                        <button class="btn btn-success flex-grow-1" id="detectBtn" onclick="toggleDetection()">Распознавание: Вкл</button>
+                    </div>
+
+                    <div class="alert alert-secondary py-2 m-0" id="status" role="alert">
+                        Статус: Ожидание запуска
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm p-3 mb-4 bg-white">
+                    <h2 class="h4 mb-3">Обнаруженные объекты</h2>
+                    <div id="objects-list" class="list-group">
+                        <div class="text-muted p-3 text-center border rounded bg-light empty-state">
+                            Запустите камеру для распознавания
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm p-3 bg-white" id="notes-section" style="display: none;">
+
+                    {% if 'id_user' in session %}
+                        {% include 'includes/notes_container_auth.html' %}
+                    {% else %}
+                       {% include 'includes/notes_container_not_auth.html' %}
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade"  id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">✏ Редактировать заметку</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="edit-note-text" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="modal-content p-3 border-0">
+                    <button onclick="saveEdit()" class="btn btn-primary w-100">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="regAuth" tabindex="-1" aria-labelledby="regAuthModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="regAuthModalLabel">Регистрация / Авторизация</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="message_box" class="d-none alert"></div>
+
+                    <form>
+                      <div class="mb-3">
+                        <label for="login" class="form-label">Логин</label>
+                        <input type="text" class="form-control" id="login" >
+                      </div>
+                      <div class="mb-3">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="password">
+                      </div>
+                      <button type="submit" class="btn btn-danger" id="reg">Зарегистрироваться</button>
+                        <button type="submit" class="btn btn-success" id="auth">Войти</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/form.js') }}"></script>
+</body>
+</html>

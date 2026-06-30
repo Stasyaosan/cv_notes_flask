@@ -1,0 +1,18 @@
+<nav class="navbar">
+    <ul class="menu">
+        {% if 'id_user' not in session %}
+        <li>
+            <a data-bs-toggle="modal" data-bs-target="#regAuth" href="#">Регистрация / Войти</a>
+        </li>
+        {% endif %}
+        {% if 'id_user' in session %}
+        <li>
+            <a href="#">Настройки</a>
+        </li>
+        <li>
+            <a href="#">Заметки</a>
+        </li>
+        <li><a href="/logout">Выйти</a></li>
+        {% endif %}
+    </ul>
+</nav>
